@@ -156,7 +156,7 @@
          While it is empty, the page says requests are not open yet
          and the Send button stays off.
          ============================================================ -->
-    <form id="request-form" method="post" data-endpoint="">
+    <form id="request-form" method="post" data-endpoint="https://docs.google.com/forms/d/e/1FAIpQLSdhsoVfLPCbBgmfAOk_-BkB046iWkcyeMVPDhB8vnEJotzGFg/viewform">
       <p class="full closed" id="closed">Requests are not open yet. Please check back soon.</p>
       <fieldset class="full">
         <legend>What kind of part is it?</legend>
@@ -204,7 +204,8 @@
   // "Request a Hardware part" and its siblings pick that division in the form.
   for (const link of document.querySelectorAll('[data-division]')) {
     link.addEventListener('click', () => {
-      document.getElementById('d-' + link.dataset.division.toLowerCase()).checked = true;
+      const choice = document.getElementById('d-' + link.dataset.division.toLowerCase());
+      if (choice) choice.checked = true; // absent when a Google Form replaces the fields
     });
   }
 
